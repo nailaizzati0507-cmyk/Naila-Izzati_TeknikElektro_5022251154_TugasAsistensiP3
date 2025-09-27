@@ -1,70 +1,69 @@
 #include <stdio.h>
 #include <string.h>
 
-void decimalToBinary(int n, char *binaryStr) {
+void desimalKeBiner(int angka, char *binerHasil) {
     int i = 0;
-    char temp[64];
+    char sementara[64];
 
-    if (n == 0) {
-        strcpy(binaryStr, "0");
+    if (angka == 0) {
+        strcpy(binerHasil, "0");
         return;
     }
 
-    while (n > 0) {
-        temp[i++] = (n % 2) + '0';
-        n /= 2;
+    while (angka > 0) {
+        sementara[i++] = (angka % 2) + '0';
+        angka /= 2;
     }
-    temp[i] = '\0';
+    sementara[i] = '\0';
 
-    int len = strlen(temp);
-    for (int j = 0; j < len; j++) {
-        binaryStr[j] = temp[len - j - 1];
+    int panjang = strlen(sementara);
+    for (int j = 0; j < panjang; j++) {
+        binerHasil[j] = sementara[panjang - j - 1];
     }
-    binaryStr[len] = '\0';
+    binerHasil[panjang] = '\0';
 }
+void formatKelompok4Bit(const char *biner, char *binerTerkelompok) {
+    int panjang = strlen(biner);
+    int jumlahKelompok = (panjang + 3) / 4;
+    int panjangDenganPadding = jumlahKelompok * 4;
 
-void formatBinaryGroup4(const char *binaryStr, char *formatted) {
-    int len = strlen(binaryStr);
-    int groupCount = (len + 3) / 4;
-    int paddedLen = groupCount * 4;
+    char binerDenganPadding[64];
+    int jumlahPadding = panjangDenganPadding - panjang;
 
-    char padded[64];
-    int padding = paddedLen - len;
-
-    for (int i = 0; i < padding; i++) {
-        padded[i] = '0';
+    for (int i = 0; i < jumlahPadding; i++) {
+        binerDenganPadding[i] = '0';
     }
-    strcpy(padded + padding, binaryStr);
+    strcpy(binerDenganPadding + jumlahPadding, biner);
 
-    int idx = 0;
-    for (int i = 0; i < paddedLen; i++) {
-        formatted[idx++] = padded[i];
-        if ((i + 1) % 4 == 0 && i != paddedLen - 1) {
-            formatted[idx++] = ' ';
+    int indeks = 0;
+    for (int i = 0; i < panjangDenganPadding; i++) {
+        binerTerkelompok[indeks++] = binerDenganPadding[i];
+        if ((i + 1) % 4 == 0 && i != panjangDenganPadding - 1) {
+            binerTerkelompok[indeks++] = ' ';
         }
     }
-    formatted[idx] = '\0';
+    binerTerkelompok[indeks] = '\0';
 }
+
 int main() {
-    int angka;
-    char biner[64], binerFormatted[80];
+    int nilai;
+    char biner[64], binerDalamKelompok[80];
 
     printf("Masukkan bilangan desimal: ");
-    scanf("%d", &angka);
+    scanf("%d", &nilai);
 
-    decimalToBinary(angka, biner);
+    desimalKeBiner(nilai, biner);
 
-    formatBinaryGroup4(biner, binerFormatted);
+    formatKelompok4Bit(biner, binerDalamKelompok);
 
-    printf("Bilangan desimal: %d\n", angka);
-    printf("Bentuk biner     : %s\n", binerFormatted);
+    printf("Bilangan desimal : %d\n", nilai);
+    printf("Bentuk biner     : %s\n", binerDalamKelompok);
 
-    if (angka % 2 == 0)
+    if (nilai % 2 == 0) {
         printf("Jenis bilangan   : Genap\n");
-    else
+    } else {
         printf("Jenis bilangan   : Ganjil\n");
+    }
 
     return 0;
 }
-
-
