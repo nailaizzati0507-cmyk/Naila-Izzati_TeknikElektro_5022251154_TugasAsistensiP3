@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <string.h>
+
+void decimalToBinary(int n, char *binaryStr) {
+    int i = 0;
+    char temp[64];
+
+    if (n == 0) {
+        strcpy(binaryStr, "0");
+        return;
+    }
+
+    while (n > 0) {
+        temp[i++] = (n % 2) + '0';
+        n /= 2;
+    }
+    temp[i] = '\0';
+
+    int len = strlen(temp);
+    for (int j = 0; j < len; j++) {
+        binaryStr[j] = temp[len - j - 1];
+    }
+    binaryStr[len] = '\0';
+}
+
+void formatBinaryGroup4(const char *binaryStr, char *formatted) {
+    int len = strlen(binaryStr);
+    int groupCount = (len + 3) / 4;
+    int paddedLen = groupCount * 4;
+
+    char padded[64];
+    int padding = paddedLen - len;
+
+    for (int i = 0; i < padding; i++) {
+        padded[i] = '0';
+    }
+    strcpy(padded + padding, binaryStr);
+
+    int idx = 0;
+    for (int i = 0; i < paddedLen; i++) {
+        formatted[idx++] = padded[i];
+        if ((i + 1) % 4 == 0 && i != paddedLen - 1) {
+            formatted[idx++] = ' ';
+        }
+    }
+    formatted[idx] = '\0';
+}
+int main() {
+    int angka;
+    char biner[64], binerFormatted[80];
+
+    printf("Masukkan bilangan desimal: ");
+    scanf("%d", &angka);
+
+    decimalToBinary(angka, biner);
+
+    formatBinaryGroup4(biner, binerFormatted);
+
+    printf("Bilangan desimal: %d\n", angka);
+    printf("Bentuk biner     : %s\n", binerFormatted);
+
+    if (angka % 2 == 0)
+        printf("Jenis bilangan   : Genap\n");
+    else
+        printf("Jenis bilangan   : Ganjil\n");
+
+    return 0;
+}
+
+
