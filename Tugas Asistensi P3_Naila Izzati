@@ -1,12 +1,11 @@
 #include <stdio.h>
-#include <string.h>
 
-void desimalKeBiner(int angka, char *binerHasil) {
-    int i = 0;
+void desimalKeBiner(int angka, char *hasilBiner) {
     char sementara[64];
+    int i = 0;
 
     if (angka == 0) {
-        strcpy(binerHasil, "0");
+        strcpy(hasilBiner, "0");
         return;
     }
 
@@ -14,56 +13,52 @@ void desimalKeBiner(int angka, char *binerHasil) {
         sementara[i++] = (angka % 2) + '0';
         angka /= 2;
     }
-    sementara[i] = '\0';
 
-    int panjang = strlen(sementara);
-    for (int j = 0; j < panjang; j++) {
-        binerHasil[j] = sementara[panjang - j - 1];
+    for (int j = 0; j < i; j++) {
+        hasilBiner[j] = sementara[i - j - 1];
     }
-    binerHasil[panjang] = '\0';
+    hasilBiner[i] = '\0';
 }
 void formatKelompok4Bit(const char *biner, char *binerTerkelompok) {
     int panjang = strlen(biner);
-    int jumlahKelompok = (panjang + 3) / 4;
-    int panjangDenganPadding = jumlahKelompok * 4;
+    int sisa = panjang % 4;
+    int jumlahPadding = (sisa == 0) ? 0 : 4 - sisa;
 
-    char binerDenganPadding[64];
-    int jumlahPadding = panjangDenganPadding - panjang;
+    char binerDenganPadding[80];
 
     for (int i = 0; i < jumlahPadding; i++) {
         binerDenganPadding[i] = '0';
     }
+
     strcpy(binerDenganPadding + jumlahPadding, biner);
 
+    int panjangBaru = strlen(binerDenganPadding);
     int indeks = 0;
-    for (int i = 0; i < panjangDenganPadding; i++) {
+
+    for (int i = 0; i < panjangBaru; i++) {
         binerTerkelompok[indeks++] = binerDenganPadding[i];
-        if ((i + 1) % 4 == 0 && i != panjangDenganPadding - 1) {
+        if ((i + 1) % 4 == 0 && i != panjangBaru - 1) {
             binerTerkelompok[indeks++] = ' ';
         }
     }
+
     binerTerkelompok[indeks] = '\0';
 }
 
 int main() {
-    int nilai;
-    char biner[64], binerDalamKelompok[80];
+    int bilangan;
+    char biner[64];
+    char binerTerkelompok[80];
 
     printf("Masukkan bilangan desimal: ");
-    scanf("%d", &nilai);
+    scanf("%d", &bilangan);
 
-    desimalKeBiner(nilai, biner);
+    desimalKeBiner(bilangan, biner);
+    formatKelompok4Bit(biner, binerTerkelompok);
 
-    formatKelompok4Bit(biner, binerDalamKelompok);
-
-    printf("Bilangan desimal : %d\n", nilai);
-    printf("Bentuk biner     : %s\n", binerDalamKelompok);
-
-    if (nilai % 2 == 0) {
-        printf("Jenis bilangan   : Genap\n");
-    } else {
-        printf("Jenis bilangan   : Ganjil\n");
-    }
+    printf("Bentuk biner     : %s\n", binerTerkelompok);
+    printf("Jenis bilangan   : %s\n", (bilangan % 2 == 0) ? "Genap" : "Ganjil");
 
     return 0;
 }
+
